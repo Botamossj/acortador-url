@@ -1,0 +1,12 @@
+plugins { id 'java' }
+
+group = 'com.opp.redirect'
+version = '1.0.0'
+
+java { sourceCompatibility = JavaVersion.VERSION_1_8 }
+
+repositories { mavenCentral() }
+
+dependencies {
+    compileOnly 'javax:javaee-api:8.0.1'   // provisto por WildFly 17
+}

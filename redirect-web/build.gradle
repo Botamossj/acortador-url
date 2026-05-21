@@ -1,0 +1,21 @@
+plugins {
+    id 'war'
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    compileOnly 'javax:javaee-api:8.0.1'
+    implementation project(':redirect-ejb')
+}
+
+tasks.named('war') {
+    archiveBaseName = 'L'
+    archiveVersion  = ''
+    archiveClassifier = ''
+}
+
+// 🚫 Desactivar completamente la generación del jar
+tasks.named('jar') {
+    enabled = false
+}

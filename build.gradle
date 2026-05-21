@@ -1,0 +1,26 @@
+plugins { id 'ear' }
+
+allprojects {
+    repositories { mavenCentral() }
+    group = 'com.opp'
+    version = '1.0.0'
+}
+
+subprojects {
+    if (name != "redirect-web") {
+        apply plugin: 'java'
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // Empaquetar los submódulos dentro del EAR
+    deploy project(':redirect-web')
+    deploy project(':redirect-ejb')
+}
+
+ear {
+    // Usaremos application.xml ubicado en src/main/application/META-INF
+    // (config por defecto del plugin)
+}

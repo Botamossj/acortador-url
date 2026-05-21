@@ -1,0 +1,18 @@
+plugins { id 'ear' }
+
+group = 'com.opp.redirect'
+version = '1.0.0'
+
+repositories { mavenCentral() }
+
+dependencies {
+    // WAR dentro del EAR
+    deploy project(path: ':redirect-web', configuration: 'archives')
+    // JAR EJB dentro de /lib del EAR
+    earlib project(':redirect-ejb')
+}
+
+ear {
+    archiveBaseName = 'L'   // genera L.ear
+}
+

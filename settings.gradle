@@ -1,0 +1,2 @@
+rootProject.name = 'slug'
+include 'redirect-ejb', 'redirect-web', 'redirect-ear'
